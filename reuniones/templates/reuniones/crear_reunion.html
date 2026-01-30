@@ -1,0 +1,167 @@
+{% extends 'reuniones/base.html' %}
+
+{% block title %}Crear Reunión - Zoom Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="display-4" style="color: #2D8CFF; font-weight: 700;">
+                <i class="fas fa-video-plus"></i> Nueva Reunión Zoom
+            </h1>
+            <p class="lead text-muted">Crea una reunión de Zoom en segundos</p>
+        </div>
+
+        <!-- Card Formulario -->
+        <div class="card-zoom">
+            <div class="card-body p-5">
+                <form method="post" id="formReunion">
+                    {% csrf_token %}
+
+                    <!-- Título -->
+                    <div class="mb-4">
+                        <label for="topic" class="form-label">
+                            <i class="fas fa-heading text-primary"></i>
+                            <strong>Título de la Reunión</strong>
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text"
+                               class="form-control form-control-lg"
+                               id="topic"
+                               name="topic"
+                               placeholder="Ej: Reunión de equipo - Proyecto Web"
+                               required
+                               style="border-radius: 10px; border: 2px solid #e5e7eb;">
+                    </div>
+
+                    <!-- Fecha y Hora (CORREGIDO) -->
+                    <div class="mb-4">
+                        <label for="start_time" class="form-label">
+                            <i class="fas fa-calendar-alt text-success"></i>
+                            <strong>Fecha y hora</strong>
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="datetime-local"
+                               class="form-control form-control-lg"
+                               id="start_time"
+                               name="start_time"
+                               required
+                               style="border-radius: 10px; border: 2px solid #e5e7eb;">
+                    </div>
+
+                    <!-- Duración -->
+                    <div class="mb-4">
+                        <label for="duration" class="form-label">
+                            <i class="fas fa-hourglass-half text-info"></i>
+                            <strong>Duración (minutos)</strong>
+                            <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select form-select-lg"
+                                id="duration"
+                                name="duration"
+                                required
+                                style="border-radius: 10px; border: 2px solid #e5e7eb;">
+                            <option value="">Selecciona la duración</option>
+                            <option value="15">15 minutos</option>
+                            <option value="30">30 minutos</option>
+                            <option value="40" selected>40 minutos (Límite gratis)</option>
+                            <option value="60">1 hora</option>
+                            <option value="90">1 hora 30 minutos</option>
+                            <option value="120">2 horas</option>
+                        </select>
+                    </div>
+
+                    <!-- Agenda -->
+                    <div class="mb-4">
+                        <label for="agenda" class="form-label">
+                            <i class="fas fa-list-ul text-secondary"></i>
+                            <strong>Agenda / Descripción</strong>
+                            <span class="badge bg-secondary ms-2">Opcional</span>
+                        </label>
+                        <textarea class="form-control"
+                                  id="agenda"
+                                  name="agenda"
+                                  rows="4"
+                                  placeholder="Describe los temas a tratar..."
+                                  style="border-radius: 10px; border: 2px solid #e5e7eb;"></textarea>
+                    </div>
+
+                    <!-- Seguridad -->
+                    <div class="card mb-4" style="background:#f9fafb; border:2px dashed #d1d5db; border-radius:10px;">
+                        <div class="card-body">
+                            <h5 class="mb-3">
+                                <i class="fas fa-shield-alt text-danger"></i>
+                                Configuración de Seguridad
+                            </h5>
+
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="waiting_room"
+                                       name="waiting_room"
+                                       checked>
+                                <label class="form-check-label" for="waiting_room">
+                                    <strong>Sala de espera</strong>
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="join_before_host"
+                                       name="join_before_host">
+                                <label class="form-check-label" for="join_before_host">
+                                    <strong>Permitir entrada antes del anfitrión</strong>
+                                </label>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="mute_upon_entry"
+                                       name="mute_upon_entry"
+                                       checked>
+                                <label class="form-check-label" for="mute_upon_entry">
+                                    <strong>Silenciar participantes al entrar</strong>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-zoom btn-lg">
+                            <i class="fas fa-video me-2"></i>
+                            Crear Reunión de Zoom
+                        </button>
+                        <a href="{% url 'inicio' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script CORREGIDO -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const input = document.getElementById('start_time');
+
+    const now = new Date();
+    now.setHours(now.getHours() + 1);
+
+    const localDateTime = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    input.min = localDateTime;
+    input.value = localDateTime;
+});
+</script>
+{% endblock %}
